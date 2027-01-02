@@ -24,6 +24,4 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify --print-certs Matkjaer.apk | grep -F 'certificate SHA-256 digest: 9757c0e1128f50c8135d950a37dd8712fab4efa0dbabccd50451e818f87678e3'
           "$tools/aapt" dump badging Matkjaer.apk | grep -F "package: name='app.flourink.prototype'" | grep -F "versionName='${TAG#v}'"
-          # Android clients through 0.5.2 require this exact asset name.
-          cp Matkjaer.apk Foodkin.apk
-          gh release create "$TAG" Matkjaer.apk Matkjaer.apk.sha256 Foodkin.apk --verify-tag --title "Matkjær $TAG" --notes "Install Matkjaer.apk over your existing copy to keep your recipes. The second APK is identical and supports older automatic updaters. Back up your library before updating." --latest
+          gh release create "$TAG" Matkjaer.apk Matkjaer.apk.sha256 --verify-tag --title "Matkjær $TAG" --notes "Back up your library, then install Matkjaer.apk over your existing copy to keep your recipes." --latest
